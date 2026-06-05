@@ -31,9 +31,16 @@ export const AdminMessage: React.FC<{ message: MessageModel,submitResponseToQues
                             </div>
                         }
                         <div className="col-md-12 mb-3">
-                            <label className="form-label">Description</label>
-                                <textarea className="form-control" id="exampleFormControlTextarea1" rows={3}
-                                onChange={e => setResponse(e.target.value)} value={response}></textarea>
+                            <label className="form-label" htmlFor="exampleFormControlTextarea1">Description</label>
+                                <textarea
+                                    className="form-control"
+                                    id="exampleFormControlTextarea1"
+                                    rows={3}
+                                    title="Response description"
+                                    placeholder="Enter your response here"
+                                    onChange={e => setResponse(e.target.value)}
+                                    value={response}
+                                />
 
                         </div>
                         <div>

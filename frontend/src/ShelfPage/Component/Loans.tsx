@@ -1,15 +1,12 @@
-import { useOktaAuth } from "@okta/okta-react";
+
 import { useEffect, useState } from "react";
 import ShelfCurrentLoans from '../../models/ShelfCurrentLoans';
 import { SpinnerLoading } from "../../layouts/Utils/SpinnerLoading";
 import { Link } from "react-router-dom";
 import { LoanModel } from "./LoanModel";
-import { ReturnBook } from '../../layouts/HomePage/components/ReturnBook';
-import ReviewRequestModel from '../../models/ReviewRequestModel';
 
 
 export const Loans = () => {
-    const { authState } = useOktaAuth();
     const [httpError, setHttpError] = useState(null);
 
     //current loans
@@ -20,14 +17,13 @@ export const Loans = () => {
 
     useEffect(() => {
         const fetchUserCurrentLoans = async () => {
-            if (authState && authState.isAuthenticated) {
+            {
                 const url = `${process.env.REACT_APP_API}/books/secure/currentLoans`;
                 const requestOptions = {
                     method: 'GET',
-                    headers: {
-                        Authorization: `Bearer ${authState.accessToken?.accessToken}`,
-                        'Content-Type': 'application/json'
-                    }
+                headers: {
+    'Content-Type': 'application/json'
+}
                 };
 
                 const ShelfCurrentLoansResponse = await fetch(url, requestOptions);
@@ -46,7 +42,7 @@ export const Loans = () => {
         })
         window.scrollTo(0, 0);
 
-    }, [authState,checkout]);
+    }, [checkout]);
 
     if (isLoadingUserLoans) {
         return (
@@ -69,9 +65,8 @@ export const Loans = () => {
         const requestOptions = {
             method: 'PUT',
             headers: {
-                Authorization: `Bearer ${authState?.accessToken?.accessToken}`,
-                'Content-Type': 'application/json'
-            }
+    'Content-Type': 'application/json'
+}
         };
         const returnResponse = await fetch(url, requestOptions);
         if (!returnResponse.ok) {
@@ -85,9 +80,8 @@ export const Loans = () => {
         const requestOptions = {
             method: 'PUT',
             headers: {
-                Authorization: `Bearer ${authState?.accessToken?.accessToken}`,
-                'Content-Type': 'application/json'
-            }
+    'Content-Type': 'application/json'
+}
         };
         const renewResponse = await fetch(url, requestOptions);
         if (!renewResponse.ok) {

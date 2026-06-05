@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react";
 import BookModel from "../../../models/BookModel";
-import { useOktaAuth } from "@okta/okta-react";
 
 export const ChangeQuantityOfBook: React.FC<{ book: BookModel,deleteBook: any }> = (props, key) => {
-
-    const { authState } = useOktaAuth();
     const [quantity, setQuantity] = useState<number>(0);
     const [remaining, setRemaining] = useState<number>(0);
 
@@ -21,9 +18,8 @@ export const ChangeQuantityOfBook: React.FC<{ book: BookModel,deleteBook: any }>
         const requestOptions = {
             method: 'PUT',
             headers: {
-                Authorization: `Bearer ${authState?.accessToken?.accessToken}`,
-                'Content-Type': 'application/json'
-            }
+    'Content-Type': 'application/json'
+}
         };
 
         const quantityUpdateResponse = await fetch(url, requestOptions);
@@ -39,9 +35,8 @@ export const ChangeQuantityOfBook: React.FC<{ book: BookModel,deleteBook: any }>
         const requestOptions = {
             method: 'PUT',
             headers: {
-                Authorization: `Bearer ${authState?.accessToken?.accessToken}`,
-                'Content-Type': 'application/json'
-            }
+    'Content-Type': 'application/json'
+}
         };
 
         const quantityUpdateResponse = await fetch(url, requestOptions);
@@ -57,9 +52,8 @@ export const ChangeQuantityOfBook: React.FC<{ book: BookModel,deleteBook: any }>
         const requestOptions = {
             method: 'DELETE',
             headers: {
-                Authorization: `Bearer ${authState?.accessToken?.accessToken}`,
-                'Content-Type': 'application/json'
-            }
+    'Content-Type': 'application/json'
+}
         };
 
         const updateResponse = await fetch(url, requestOptions);

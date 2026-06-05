@@ -1,15 +1,16 @@
 import React from 'react';
-import { Redirect, Route, Switch, useHistory } from 'react-router-dom';
+import { Redirect, Route, Switch } from 'react-router-dom';
+// @ts-ignore: allow CSS side-effect import without module declaration
 import './App.css';
 import { BookCheckoutPage } from './layouts/BookCheckoutPage/BookCheckoutPage';
 import { HomePage } from './layouts/HomePage/HomePage';
 import { Footer } from './layouts/NavbarAndFooter/Footer';
 import { Navbar } from './layouts/NavbarAndFooter/Navbar';
 import { SearchBooksPage } from './layouts/SearchBooksPage/SearchBooksPage';
-import { oktaConfig } from './lib/oktaConfig';
-import { OktaAuth, toRelativeUrl } from '@okta/okta-auth-js';
-import { Security, LoginCallback, SecureRoute } from '@okta/okta-react';
-import LoginWidget from './Auth/LoginWidget';
+//import { oktaConfig } from './lib/oktaConfig';
+//import { OktaAuth, toRelativeUrl } from '@okta/okta-auth-js';
+//import { Security, LoginCallback, SecureRoute } from '@okta/okta-react';
+//import LoginWidget from './Auth/LoginWidget';
 import { ReviewListPage } from './layouts/BookCheckoutPage/ReviewListPage/ReviewListPage';
 import { ShelfPage } from './ShelfPage/ShelfPage';
 import { Messagespage } from './layouts/MessagesPage/MessagesPage';
@@ -17,24 +18,23 @@ import { ManageLibraryPage } from './layouts/ManageLibraryPage/ManageLibraryPage
 import { PaymentPage } from './layouts/PaymentPage/PaymentPage';
 
 
-const oktaAuth = new OktaAuth(oktaConfig);
+//const oktaAuth = new OktaAuth(oktaConfig);
 
-export const App = () => {
+const App = () => {
 
-  const customAuthHandler = () => {
-    history.push('/login');
-  }
+//  const customAuthHandler = () => {
+//    history.push('/login');
+//  }
 
-  const history = useHistory();
+//  const history = useHistory();
 
-  const restoreOriginalUri = async (_oktaAuth: any, originalUri: any) => {
-    history.replace(toRelativeUrl(originalUri || '/', window.location.origin));
-  };
+//  const restoreOriginalUri = async (_oktaAuth: any, originalUri: any) => {
+//    history.replace(toRelativeUrl(originalUri || '/', window.location.origin));
+//  };
 
 
   return (
     <div className='d-flex flex-column min-vh-100'>
-      <Security oktaAuth={oktaAuth} restoreOriginalUri={restoreOriginalUri} onAuthRequired={customAuthHandler}>
       <Navbar />
       <div className='flex-grow-1'>
         <Switch>
@@ -58,25 +58,27 @@ export const App = () => {
             <BookCheckoutPage/>
           </Route>
           
-          <Route path='/login' render={
-            () => <LoginWidget config={oktaConfig} /> 
-            } 
-          />
-          <Route path='/login/callback' component={LoginCallback} />
-          
-          <SecureRoute path='/shelf'><ShelfPage/></SecureRoute>
+          <Route path='/shelf'>
+   <ShelfPage/>
+</Route>
 
-          <SecureRoute path='/messages'><Messagespage/></SecureRoute>
+          <Route path='/messages'>
+   <Messagespage/>
+</Route>
 
-          <SecureRoute path='/admin'><ManageLibraryPage/></SecureRoute>
+          <Route path='/admin'>
+   <ManageLibraryPage/>
+</Route>
 
-          <SecureRoute path='/fees'><PaymentPage/></SecureRoute>
+    <Route path='/fees'>
+   <PaymentPage/>
+</Route>
 
           
         </Switch>
       </div>
       <Footer />
-      </Security>
     </div>
   );
 }
+export default App;

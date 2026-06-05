@@ -1,4 +1,4 @@
-import { useOktaAuth } from "@okta/okta-react";
+
 import { useEffect, useState } from "react";
 import MessageModel from "../../../models/MessageModel";
 import { SpinnerLoading } from "../../Utils/SpinnerLoading";
@@ -7,7 +7,6 @@ import { AdminMessage } from "./AdminMessage";
 import AdminMessageRequest from "../../../models/AdminMessageRequest";
 
 export const AdminMessages = () => {
-    const { authState } = useOktaAuth();
 
     //Normal Loading pieces
     const [isLoadingMessages, setIsLoadingMessages] = useState(true);
@@ -26,23 +25,9 @@ export const AdminMessages = () => {
 
     useEffect(() => {
         const fetchUserMessages = async () => {
-            if (authState && authState.isAuthenticated) {
+            {
                 const url = `${process.env.REACT_APP_API}/messages/search/findByClosed?closed=false&page=${currentPage - 1}&size=${messagesPerPage}`;
-                const requestOptions = {
-                    method: 'GET',
-                    headers: {
-                        Authorization: `Bearer ${authState.accessToken?.accessToken}`,
-                        'Content-Type': 'application/json'
-                    }
-                };
-                const messagesResponse = await fetch(url, requestOptions);
-                if (!messagesResponse.ok) {
-                    throw new Error("Something went wrong");
-                }
-                const messagesResponseJson = await messagesResponse.json();
-                setMessages(messagesResponseJson._embedded.messages);
-                setTotalPages(messagesResponseJson.page.totalPages);
-            }
+                const messagesResponse = await fetch(url);
             setIsLoadingMessages(false);
 
         }
@@ -51,7 +36,7 @@ export const AdminMessages = () => {
             setHttpError(error.message);
         })
         window.scrollTo(0, 0);
-    }, [authState, currentPage, btnSubmit]);
+}}, [currentPage, btnSubmit]);
 
     if (isLoadingMessages) {
         return (
@@ -68,15 +53,13 @@ export const AdminMessages = () => {
 
     async function submitResponseToQuestion(id: number, repsonse: string) {
         const url = `${process.env.REACT_APP_API}/messages/secure/admin/message`;
-        if (authState && authState?.isAuthenticated && id !== null && repsonse !== '') {
+        if (id !== null && repsonse !== '') {
             const messageAdminRequestModel: AdminMessageRequest = new AdminMessageRequest(id, repsonse);
             const requestOptions = {
                 method: 'PUT',
                 headers: {
-                    Authorization: `Bearer ${authState?.accessToken?.accessToken}`,
-                    'Content-Type': 'application/json'
-
-                },
+    'Content-Type': 'application/json'
+},
                 body: JSON.stringify(messageAdminRequestModel)
 
             };
@@ -98,10 +81,13 @@ export const AdminMessages = () => {
                 <>
                     <h5>Pending Q/A: </h5>
                     {
-                        messages.map(message => {
-                            <AdminMessage message={message} key={message.id} submitResponseToQuestion={submitResponseToQuestion} />
-
-                        })}
+                        messages.map(message => (
+    <AdminMessage
+        message={message}
+        key={message.id}
+        submitResponseToQuestion={submitResponseToQuestion}
+    />
+))}
 
                 </>
                 :

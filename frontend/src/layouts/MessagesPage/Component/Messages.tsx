@@ -1,11 +1,10 @@
-import { useOktaAuth } from "@okta/okta-react";
+
 import { useEffect, useState } from "react";
 import MessageModel from "../../../models/MessageModel";
 import { SpinnerLoading } from "../../Utils/SpinnerLoading";
 import { Pagination } from "../../Utils/Pagination";
 
 export const Messages = () => {
-    const { authState } = useOktaAuth();
     const [isLoadingMessages, setIsLoadingMessages] = useState(true);
     const [httpError, setHttpError] = useState(null);
 
@@ -19,24 +18,18 @@ export const Messages = () => {
 
     useEffect(() => {
         const fetchUserMessages = async () => {
-            if (authState && authState.isAuthenticated) {
+        const url = `${process.env.REACT_APP_API}/messages?page=${currentPage - 1}&size=${messagesPerPage}`;
 
-                const url = `${process.env.REACT_APP_API}/messages/findByUserEmail?userEmail=${authState?.accessToken?.claims.sub}&page=${currentPage - 1}&size=${messagesPerPage}`;
-                const requestOptions = {
-                    method : 'GET',
-                    headers: {
-                        Authorization: `Bearer ${authState?.accessToken?.accessToken}`,
-                        'Content-Type':'application/json'
-                    }
-                };
-                const messageResponse = await fetch(url,requestOptions);
-                if(!messageResponse.ok){
-                    throw new Error("Something went wrong");
-                }
-                const messageResponseJson = await messageResponse.json();
-                setMessages(messageResponseJson._embedded.messages);
-                setTotalPages(messageResponseJson.page.totalPages);
-            }
+const messageResponse = await fetch(url);
+
+if (!messageResponse.ok) {
+    throw new Error("Something went wrong");
+}
+
+const messageResponseJson = await messageResponse.json();
+
+setMessages(messageResponseJson._embedded.messages);
+setTotalPages(messageResponseJson.page.totalPages);
             setIsLoadingMessages(false);
 
         }
@@ -45,7 +38,7 @@ export const Messages = () => {
             setHttpError(error.messages);
         })
         window.scrollTo(0, 0);
-    }, [authState, currentPage]);
+    }, [currentPage]);
 
     if (isLoadingMessages) {
         return (
@@ -60,7 +53,7 @@ export const Messages = () => {
         );
     }
     const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
-   
+
 
     return (
         <div className='mt-2'>

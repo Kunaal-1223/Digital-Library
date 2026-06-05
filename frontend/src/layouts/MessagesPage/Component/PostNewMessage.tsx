@@ -1,9 +1,8 @@
-import { useOktaAuth } from "@okta/okta-react";
+
 import { useState } from "react";
 import MessageModel from "../../../models/MessageModel";
 
 export const PostNewMessage = () => {
-    const { authState } = useOktaAuth();
     const [title, setTitle] = useState("");
     const [question, setQuestion] = useState("");
     const [displayWarning, setDisplayWarning] = useState(false);
@@ -11,14 +10,13 @@ export const PostNewMessage = () => {
 
     async function submitNewQuestion() {
         const url = `${process.env.REACT_APP_API}/messages/secure/add/message`;
-        if (authState?.isAuthenticated && title !== '' && question !== '') {
+        if (title !== '' && question !== '') {
             const messageRequestModel: MessageModel = new MessageModel(title, question);
             const requestOptions = {
                 method: 'POST',
                 headers: {
-                    Authorization: `Bearer ${authState?.accessToken?.accessToken}`,
-                    'Content-Type': 'application/json'
-                },
+    'Content-Type': 'application/json'
+},
                 body: JSON.stringify(messageRequestModel)
             };
 
@@ -63,8 +61,8 @@ export const PostNewMessage = () => {
                             placeholder="Title" onChange={e => setTitle(e.target.value)} value={title} />
                     </div>
                     <div className="mb-3">
-                        <label className="form-label">Question</label>
-                        <textarea className="form-control" id="exampleformControlTextarea1"
+                        <label className="form-label" htmlFor="questionTextarea">Question</label>
+                        <textarea className="form-control" id="questionTextarea" title="Question" placeholder="Question"
                             rows={3} onChange={e => setQuestion(e.target.value)} value={question}></textarea>
                     </div>
                     <div>

@@ -5,7 +5,7 @@
   "dependencies": {
     "@okta/okta-react": "^6.4.3",
     "@okta/okta-signin-widget": "^6.3.3",
-    "@stripe/react-stripe-js": "^6.5.0",
+    "@stripe/react-stripe-js": "^1.7.0",
     "@stripe/stripe-js": "^1.32.0",
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",

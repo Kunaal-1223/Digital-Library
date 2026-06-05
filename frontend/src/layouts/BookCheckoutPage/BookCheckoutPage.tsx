@@ -5,12 +5,9 @@ import { StarsReviews } from "../Utils/StarsReviews";
 import { CheckoutAndReviewBox } from "./CheckoutAndReviewBox";
 import ReviewModel from "../../models/ReviewModel";
 import { LatestReviews } from "./LatestReviews";
-import { useOktaAuth } from "@okta/okta-react";
 import ReviewRequestModel from "../../models/ReviewRequestModel";
 
 export const BookCheckoutPage = () => {
-
-    const { authState } = useOktaAuth();
 
     const [book, setBook] = useState<BookModel>();
     const [isLoading, setIsLoading] = useState(true);
@@ -36,6 +33,7 @@ export const BookCheckoutPage = () => {
     const [displayError,setDisplayError] = useState(false);
 
     const bookId = (window.location.pathname).split("/")[2];
+    const isAuthenticated = false;
 
     useEffect(() => {
         const fetchBooks = async () => {
@@ -115,90 +113,6 @@ export const BookCheckoutPage = () => {
 
     }, [isReviewLeft]);
 
-    useEffect(() => {
-        const fetchUserReviewBook = async () => {
-            if (authState && authState.isAuthenticated) {
-                const url = `${process.env.REACT_APP_API}/reviews/secure/user/book?bookId=${bookId}`;
-                const requestOptions = {
-                    method: 'GET',
-                    headers: {
-                        Authorization: `Bearer ${authState.accessToken?.accessToken}`,
-                        'Content-Type': 'application/json'
-                    }
-                };
-                const userReview = await fetch(url, requestOptions);
-                if (!userReview.ok) {
-                    throw new Error("Something went wrong");
-
-                }
-                const userReviewResponseJson = await userReview.json();
-                setIsReviewLeft(userReviewResponseJson);
-            }
-            setIsLoadingUserReview(false);
-        }
-        fetchUserReviewBook().catch((error: any) => {
-            setIsLoadingUserReview(false);
-            setHttpError(error.message);
-        })
-
-    }, [authState]);
-
-    useEffect(() => {
-        const fetchUserCurrentLoanCount = async () => {
-            if (authState && authState.isAuthenticated) {
-                const url = `${process.env.REACT_APP_API}/books/secure/currentLoans/count`;
-                const requestOptions = {
-                    method: 'GET',
-                    headers: {
-                        Authorization: `Bearer ${authState.accessToken?.accessToken}`,
-                        'Content-Type': 'application/json'
-                    }
-                };
-                const currentLoansCountResponse = await fetch(url, requestOptions);
-                if (!currentLoansCountResponse.ok) {
-                    throw new Error("Something went wrong");
-                }
-                const currentLoansCountResponseJson = await currentLoansCountResponse.json();
-                setCurrentLoansCount(currentLoansCountResponseJson);
-            }
-            setIsLoadingCurrentLoanCount(false);
-
-        }
-        fetchUserCurrentLoanCount().catch((error: any) => {
-            setIsLoadingCurrentLoanCount(false);
-            setHttpError(error.message);
-        })
-
-    }, [authState, isCheckedOut]);
-
-    useEffect(() => {
-        const fetchUserCheckedoutBook = async () => {
-            if (authState && authState.isAuthenticated) {
-                const url = `${process.env.REACT_APP_API}/books/secure/checkout?bookId=${bookId}`;
-                const requestOptions = {
-                    method: 'GET',
-                    headers: {
-                        Authorization: `Bearer ${authState.accessToken?.accessToken}`,
-                        'Content-Type': 'application/json'
-                    }
-                };
-                const bookCheckedoutResponse = await fetch(url, requestOptions);
-                if (!bookCheckedoutResponse.ok) {
-                    throw new Error("Something went wrong");
-                }
-                const bookCheckedoutResponseJson = await bookCheckedoutResponse.json();
-                setIsCheckedout(bookCheckedoutResponseJson);
-
-            }
-            setIsLoadingBookCheckedout(false);
-
-        }
-        fetchUserCheckedoutBook().catch((error: any) => {
-            setIsLoadingBookCheckedout(false);
-            setHttpError(error.message);
-        })
-    }, [authState]);
-
     // console.log("Inside isLoading " +isLoading);
     // console.log("Inside isLoadingReview "+isLoadingReview);
     // console.log("Inside isLoadingCurrentCount "+isLoadingCurrentLoanCount);
@@ -224,47 +138,14 @@ export const BookCheckoutPage = () => {
     }
 
     async function checkoutBook() {
-        const url = `${process.env.REACT_APP_API}/books/secure/checkout?bookId=${bookId}`;
-        const requestOptions = {
-            method: 'PUT',
-            headers: {
-                Authorization: `Bearer ${authState?.accessToken?.accessToken}`,
-                "Content-Type": 'application/json'
-            }
-        }
-        const checkoutResponse = await fetch(url, requestOptions);
-        if (!checkoutResponse.ok) {
-            setDisplayError(true);
-            throw new Error("Something went wrong");
-        }
-        setDisplayError(false);
-        setIsCheckedout(true);
+    alert("Checkout disabled - Okta removed.");
+}
 
-    }
+    
 
     async function submitReview(starInput: number, reviewDescription: string) {
-        let bookId: number = 0;
-        if (book?.id) {
-            bookId = book.id;
-        }
-        const reviewRequestModel = new ReviewRequestModel(starInput, bookId, reviewDescription);
-        const url = `${process.env.REACT_APP_API}/reviews/secure`;
-        const requestOptions = {
-            method: 'POST',
-            headers: {
-                Authorization: `Bearer ${authState?.accessToken?.accessToken}`,
-                "Content-Type": 'application/json'
-            },
-            body:JSON.stringify(reviewRequestModel)
-        }
-        const submitReviewResponse = await fetch(url,requestOptions);
-        if(!submitReviewResponse.ok){
-            throw new Error("Something went wrong");
-
-        }
-        setIsReviewLeft(true);
-    }
-
+    alert("Review disabled - Okta removed.");
+}
     return (
         <div>
             <div className="container d-none d-lg-block">
@@ -292,7 +173,7 @@ export const BookCheckoutPage = () => {
                         </div>
                     </div>
                     <CheckoutAndReviewBox book={book} mobile={false} currentLoansCount={currentLoansCount}
-                        isAuthenticated={authState?.isAuthenticated} isCheckedout={isCheckedOut}
+                        isAuthenticated={isAuthenticated} isCheckedout={isCheckedOut}
                         checkoutBook={checkoutBook} isReviewLeft={isReviewLeft} submitReview={submitReview}/>
                 </div>
                 <hr></hr>

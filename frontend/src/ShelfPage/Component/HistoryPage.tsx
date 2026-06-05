@@ -1,4 +1,4 @@
-import { useOktaAuth } from "@okta/okta-react";
+
 import { useEffect, useState } from "react";
 import HistoryModel from "../../models/HistoryModel";
 import { SpinnerLoading } from "../../layouts/Utils/SpinnerLoading";
@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import { Pagination } from "../../layouts/Utils/Pagination";
 
 export const HistoryPage = () => {
-    const { authState } = useOktaAuth();
+
     const [isLoadingHistory, setIsLoadingHistory] = useState(true);
     const [httpError, setHttpError] = useState(null);
 
@@ -19,32 +19,24 @@ export const HistoryPage = () => {
 
     useEffect(() => {
         const fetchUserHistory = async () => {
-            if (authState && authState.isAuthenticated) {
-                const url = `${process.env.REACT_APP_API}/histories/search/findBookByUserEmail?userEmail=${authState.accessToken?.claims.sub}&page=${currentPage - 1}&size=5`;
-                const requestOptions = {
-                    method: 'GET',
-                    headers: {
-                        Authorization: `Bearer ${authState?.accessToken?.accessToken}`,
-                        "Content-Type": 'application/json'
-                    }
-                }
+            const url = `${process.env.REACT_APP_API}/histories?page=${currentPage - 1}&size=5`;
 
-                const userHistoryResponse = await fetch(url, requestOptions);
-                if (!userHistoryResponse.ok) {
-                    throw new Error("Something went wrong");
-                }
+const userHistoryResponse = await fetch(url);
 
-                const userHistoryResponseJson = await userHistoryResponse.json();
-                setHistories(userHistoryResponseJson);
-                setTotalPages(userHistoryResponseJson.page.totalpages);
-            }
+if (!userHistoryResponse.ok) {
+    throw new Error("Something went wrong");
+}
+
+const userHistoryResponseJson = await userHistoryResponse.json();
+setHistories(userHistoryResponseJson);
+setTotalPages(userHistoryResponseJson.page.totalpages);
             setIsLoadingHistory(false);
         }
         fetchUserHistory().catch((error: any) => {
             setIsLoadingHistory(false);
             setHttpError(error.message);
         })
-    }, [authState, currentPage]);
+    }, [currentPage]);
 
     if (isLoadingHistory) {
         return (

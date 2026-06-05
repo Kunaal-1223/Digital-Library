@@ -1,8 +1,6 @@
 
-import { useOktaAuth } from "@okta/okta-react";
 import { Link } from "react-router-dom";
 export const Heros = () => {
-    const { authState } = useOktaAuth();
 
     return (
         <div>
@@ -20,18 +18,9 @@ export const Heros = () => {
                                 we will be able to provide the top content for you!
                             </p>
 
-                            {
-                                authState?.isAuthenticated ?
-
-                                    <Link to="/search" type='button' className='btn main-color btn-lg text-white'>
-                                        Explore Top Books
-                                    </Link>
-                                    :
-
-                                    <Link className='btn main-color btn-lg text-white' to='/login' >
-                                        Sign up
-                                    </Link>
-                            }
+                        <Link to="/search" type='button' className='btn main-color btn-lg text-white'>
+    Explore Top Books
+</Link>
                             <div className='d-grid gap-2 justify-content-md-start mb-4 mb-lg-3'>
 
                             </div>
@@ -74,7 +63,9 @@ export const Heros = () => {
                             <Link type='button' className='btn main-color btn-lg text-white'
                                 to="/search">Explore top books</Link>
 
-                            <a className='btn main-color btn-lg text-white' href="#">Sign up</a>
+                            <Link className='btn main-color btn-lg text-white' to='/search'>
+    Explore Books
+</Link>
 
                         </div>
                     </div>

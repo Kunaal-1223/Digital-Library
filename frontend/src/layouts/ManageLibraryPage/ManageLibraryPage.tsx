@@ -1,14 +1,11 @@
-import { useOktaAuth } from '@okta/okta-react';
+
 import { useState } from 'react';
-import { Redirect } from 'react-router-dom';
 import { AddNewBook } from './Component/AddNewBook';
 import { AdminMessages } from './Component/AdminMessages';
 import { ChangeQuantityOfBooks } from './Component/ChangeQuantityOfBooks';
 
 
 export const ManageLibraryPage = () => {
-
-    const { authState } = useOktaAuth();
 
     const [changeQuantityOfBooksClick, setChangeQuantityOfBooksClick] = useState(false);
     const [messagesClick, setMessagesClick] = useState(false);
@@ -28,9 +25,6 @@ export const ManageLibraryPage = () => {
         setMessagesClick(true);
     }
 
-    if (authState?.accessToken?.claims.userType === undefined) {
-        return <Redirect to='/home'/>
-    }
 
     return (
         <div className='container'>

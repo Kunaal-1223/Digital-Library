@@ -1,55 +1,57 @@
 package com.ram.library.controller;
 
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.ram.library.entity.Book;
 import com.ram.library.responsemodel.ShelfCurrentLoansResponse;
 import com.ram.library.service.BookService;
-import com.ram.library.utils.ExtractJwt;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @CrossOrigin("http://localhost:3000")
 @RestController
 @RequestMapping("/api/books")
 public class BookController {
+
     @Autowired
     private BookService bookService;
 
+    // Demo user
+    private final String DEMO_USER = "demo@test.com";
+
     @GetMapping("/secure/currentLoans")
-    public List<ShelfCurrentLoansResponse> currentLoans(@RequestHeader(value = "Authorization")String token) throws Exception {
-        String userEmail = ExtractJwt.payLoadJwtExtraction(token,"\"sub\"");
-        return bookService.currentLoans(userEmail);
+    public List<ShelfCurrentLoansResponse> currentLoans() throws Exception {
+        return bookService.currentLoans(DEMO_USER);
     }
+
     @GetMapping("/secure/currentLoans/count")
-    public int currentLoanCount(@RequestHeader(value = "Authorization") String token) {
-        String userEmail = ExtractJwt.payLoadJwtExtraction(token, "\"sub\"");
-        return bookService.currentLoanCount(userEmail);
+    public int currentLoanCount() {
+        return bookService.currentLoanCount(DEMO_USER);
     }
 
     @GetMapping("/secure/checkout")
-    public Boolean checkoutBookByUser(@RequestHeader(value = "Authorization") String token, @RequestParam Long bookId) {
-        String userEmail = ExtractJwt.payLoadJwtExtraction(token, "\"sub\"");
-        return bookService.checkoutBookByUser(userEmail, bookId);
+    public Boolean checkoutBookByUser(@RequestParam Long bookId) {
+        return bookService.checkoutBookByUser(DEMO_USER, bookId);
     }
 
     @PutMapping("/secure/checkout")
-    public Book checkout(@RequestHeader(value = "Authorization") String token, @RequestParam Long bookId) throws Exception {
-        String userEmail = ExtractJwt.payLoadJwtExtraction(token, "\"sub\"");
-        return bookService.checkoutBook(userEmail, bookId);
+    public Book checkout(@RequestParam Long bookId) throws Exception {
+        return bookService.checkoutBook(DEMO_USER, bookId);
     }
-
 
     @PutMapping("/secure/return")
-    public void returnBook(@RequestHeader(value = "Authorization")String token,@RequestParam Long bookId) throws Exception {
-        String userEmail = ExtractJwt.payLoadJwtExtraction(token,"\"sub\"");
-        bookService.returnBook(userEmail,bookId);
+    public void returnBook(@RequestParam Long bookId) throws Exception {
+        bookService.returnBook(DEMO_USER, bookId);
     }
 
-    @PutMapping("secure/renewLoan")
-    public void renewLoan(@RequestHeader(value = "Authorization")String token,@RequestParam Long bookId) throws Exception {
-        String userEmail = ExtractJwt.payLoadJwtExtraction(token,"\"sub\"");
-        bookService.renewLoan(userEmail,bookId);
+    @PutMapping("/secure/renewLoan")
+    public void renewLoan(@RequestParam Long bookId) throws Exception {
+        bookService.renewLoan(DEMO_USER, bookId);
     }
-
 }

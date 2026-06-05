@@ -1,13 +1,15 @@
 package com.ram.library.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
+
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.sql.Date;
-
+import lombok.Getter;
+import lombok.Setter;
+@Getter
+@Setter
 @Entity
-@Data
 @Table(name = "review")
 public class Review {
     @Id

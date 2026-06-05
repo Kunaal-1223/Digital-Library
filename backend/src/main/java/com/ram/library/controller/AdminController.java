@@ -2,7 +2,6 @@ package com.ram.library.controller;
 
 import com.ram.library.requestmodel.AddBookRequest;
 import com.ram.library.service.AdminService;
-import com.ram.library.utils.ExtractJwt;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,43 +9,27 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/admin")
 public class AdminController {
+
     @Autowired
     private AdminService adminService;
 
-
     @PutMapping("/secure/increase/book/quantity")
-    public void increaseBookQuantity(@RequestHeader(value = "Authorization") String token,@RequestParam Long bookId) throws Exception{
-        String admin = ExtractJwt.payLoadJwtExtraction(token,"\"userType\"");
-        if(admin == null || !admin.equals("admin")){
-            throw new Exception("Admin Page only");
-        }
+    public void increaseBookQuantity(@RequestParam Long bookId) throws Exception {
         adminService.increaseBookQuantity(bookId);
     }
 
     @PutMapping("/secure/decrease/book/quantity")
-    public void decreaseBookQuantity(@RequestHeader(value = "Authorization") String token,@RequestParam Long bookId) throws Exception{
-        String admin = ExtractJwt.payLoadJwtExtraction(token,"\"userType\"");
-        if(admin == null || !admin.equals("admin")){
-            throw new Exception("Admin Page Only");
-        }
+    public void decreaseBookQuantity(@RequestParam Long bookId) throws Exception {
         adminService.decreaseBookQuantity(bookId);
     }
 
     @PostMapping("/secure/add/book")
-    public void addBook(@RequestHeader(value = "Authorization") String token, @RequestBody AddBookRequest addBookRequest) throws Exception {
-        String admin = ExtractJwt.payLoadJwtExtraction(token, "\"userType\"");
-        if (admin == null || !admin.equals("admin")) {
-            throw new Exception("Admin Page only");
-        }
+    public void addBook(@RequestBody AddBookRequest addBookRequest) throws Exception {
         adminService.postBook(addBookRequest);
     }
 
     @DeleteMapping("/secure/delete/book")
-    public void deleteBook(@RequestHeader(value = "Authorization") String token,@RequestParam Long bookId) throws Exception{
-        String admin = ExtractJwt.payLoadJwtExtraction(token,"\"userType\"");
-        if(admin == null || !admin.equals("admin")){
-            throw  new Exception("Admin Page only");
-        }
+    public void deleteBook(@RequestParam Long bookId) throws Exception {
         adminService.deleteBook(bookId);
     }
 }

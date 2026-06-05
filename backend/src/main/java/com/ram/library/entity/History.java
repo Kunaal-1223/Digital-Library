@@ -1,11 +1,12 @@
 package com.ram.library.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
-
+import lombok.Getter;
+import lombok.Setter;
+@Getter
+@Setter
 @Entity
 @Table(name = "History")
-@Data
 public class History {
     public History(){
 

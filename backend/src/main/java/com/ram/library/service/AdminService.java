@@ -28,19 +28,22 @@ public class AdminService {
         if(!book.isPresent()){
             throw new Exception("Book not found");
         }
-        book.get().setCopiesAvailable(book.get().getCopiesAvailable()+1);
-        book.get().setCopies(book.get().getCopies()+1);
-        bookRepository.save(book.get());
+        Book existingBook = book.get();
+        int currentCopies = existingBook.getCopies();
+        existingBook.setCopies(currentCopies + 1);
+        bookRepository.save(existingBook);
     }
 
     public void decreaseBookQuantity(Long bookId) throws Exception{
         Optional<Book> book = bookRepository.findById(bookId);
-        if(!book.isPresent() || book.get().getCopiesAvailable() <= 0 || book.get().getCopies() <= 0){
+        if(!book.isPresent() || book.get().getCopies() <= 0){
             throw new Exception("Book not found");
         }
-        book.get().setCopiesAvailable((book.get().getCopiesAvailable()-1));
-        book.get().setCopies(book.get().getCopies()-1);
-        bookRepository.save(book.get());
+        Book existingBook = book.get();
+        int currentCopies = existingBook.getCopies();
+        existingBook.setCopiesAvailable(currentCopies - 1);
+        existingBook.setCopies(currentCopies - 1);
+        bookRepository.save(existingBook);
     }
 
     public void postBook(AddBookRequest addBookRequest){
